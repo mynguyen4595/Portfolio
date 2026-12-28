@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Mary Nguyen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="monogram">mn<span class="dot">.</span></span>
+        <span class="brand-name">Mary Nguyen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a class="active" href="projects.html">Projects</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container projects-hero">
+        <div>
+          <h1 class="hero-name">Projects<span class="dot">.</span></h1>
+          <p class="lead">
+            Selected bioinformatics workflows, thesis analyses, and clinical innovations exploring
+            how computational rigor supports human reproductive medicine.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#featured">Featured work</a>
+            <a class="btn btn-outline" href="#library">Project library</a>
+            <a class="link-underline" href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub &#8599;</a>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">04</div>
+          <div class="stat-label">Projects</div>
+          <p class="stat-desc">Transcriptomics, regulatory networks, HPC pipelines, and peer-reviewed clinical work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <hr class="divider" style="margin-top:0;" />
+        <h2 class="section-title">Featured Work</h2>
+        <p class="lead">Case studies demonstrating my computational, analytical, and wet-lab research background.</p>
+
+        <div class="grid-2">
+          <article class="project-card">
+            <img class="project-thumb" src="images/volcano-endometrium.png" alt="Endometrial differential expression figure" />
+            <div class="project-body">
+              <h3>Human Endometrial Transcriptome Following Seminal Fluid Exposure</h3>
+              <p>Integrated microarray and RNA-seq analysis characterizing immune signatures in the human endometrium.</p>
+              <div class="tags">
+                <span class="tag">R</span>
+                <span class="tag">limma</span>
+                <span class="tag">edgeR</span>
+                <span class="tag">oligo</span>
+                <span class="tag">RNA-seq</span>
+              </div>
+              <div class="card-links">
+                <a class="link-case" href="experience.html">Case study &rarr;</a>
+                <a class="link-github" href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img class="project-thumb" src="images/network-hub.png" alt="Cytoscape hub gene network figure" />
+            <div class="project-body">
+              <h3>Regulatory Network &amp; Hub Gene Topology</h3>
+              <p>Multi-layered STRING, Cytoscape MCODE/cytoHubba, and miRNA–mRNA regulatory hub identification.</p>
+              <div class="tags">
+                <span class="tag">WGCNA</span>
+                <span class="tag">multiMiR</span>
+                <span class="tag">STRING</span>
+                <span class="tag">Cytoscape</span>
+              </div>
+              <div class="card-links">
+                <a class="link-case" href="experience.html">Case study &rarr;</a>
+                <a class="link-github" href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <div class="container">
+        <hr class="divider" style="margin-top:0;" />
+        <h2 class="section-title">Project Library</h2>
+        <div class="grid-3">
+          <article class="project-card">
+            <img class="project-thumb" src="images/rnaseq-pipeline.png" alt="SLURM RNA-seq pipeline" />
+            <div class="project-body">
+              <h3>SLURM RNA-seq QC &amp; Alignment Workflow</h3>
+              <p>Command-line preprocessing, alignment, read counting, and QC reporting on Linux HPC.</p>
+              <div class="tags">
+                <span class="tag">Bash</span>
+                <span class="tag">SLURM</span>
+                <span class="tag">FastQC</span>
+                <span class="tag">STAR</span>
+                <span class="tag">featureCounts</span>
+              </div>
+              <div class="card-links">
+                <a class="link-github" href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img class="project-thumb" src="images/fgsea-pathways.png" alt="FGSEA pathway enrichment plot" />
+            <div class="project-body">
+              <h3>Hallmark &amp; Reactome Pathway Visualization</h3>
+              <p>Scalable vector enrichment plots and cohort intersections built for thesis and publication.</p>
+              <div class="tags">
+                <span class="tag">fgsea</span>
+                <span class="tag">clusterProfiler</span>
+                <span class="tag">ggplot2</span>
+                <span class="tag">svglite</span>
+              </div>
+              <div class="card-links">
+                <a class="link-github" href="https://github.com/your-github-username" target="_blank" rel="noopener">GitHub &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-body">
+              <h3>Manual Sperm Selection Dishes for ICSI</h3>
+              <p>Peer-reviewed article (November 2026) describing a 2023 clinical innovation during COVID-19 supply disruptions.</p>
+              <div class="tags">
+                <span class="tag">Clinical Embryology</span>
+                <span class="tag">ICSI</span>
+                <span class="tag">Publication</span>
+              </div>
+              <div class="card-links">
+                <a class="link-case" href="https://doi.org/your-doi" target="_blank" rel="noopener">DOI &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mary Nguyen</strong> &middot; Adelaide, SA</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/your-linkedin-handle" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
