@@ -81,6 +81,45 @@
       </div>
     </section>
 
+    <!-- RESEARCH THEME KNOWLEDGE GRAPH (OBSIDIAN STYLE) -->
+    <section class="graph-section" id="research-graph">
+      <div class="container">
+        <p class="eyebrow">Research Knowledge Graph</p>
+        <h2 class="section-title-serif">Connected themes of inquiry.</h2>
+        <p class="lead">
+          An interactive map linking my clinical embryology background, Master&rsquo;s thesis, and
+          future doctoral directions—mirroring my Obsidian research vault.
+        </p>
+
+        <div class="graph-layout">
+          <div class="graph-card">
+            <button type="button" class="graph-reset" id="reset-graph">Reset view</button>
+            <svg class="graph-svg" id="theme-graph-svg" viewBox="0 0 680 440" role="img" aria-label="Interactive graph of research themes"></svg>
+            <div class="graph-legend">
+              <span><i class="legend-dot" style="background:#0c2640;"></i>Core Field</span>
+              <span><i class="legend-dot" style="background:#6d1e3b;"></i>Completed / Thesis</span>
+              <span><i class="legend-dot" style="background:#4b6f8f;"></i>Future PhD Themes</span>
+              <span><i class="legend-dot" style="background:#6a8d81;"></i>Methods &amp; Validation</span>
+            </div>
+          </div>
+
+          <aside class="graph-info" id="graph-info-panel">
+            <span class="graph-badge" id="node-group">Interactive Map</span>
+            <h3 id="node-title">Click any theme node</h3>
+            <p id="node-desc">
+              Hover to highlight connected topics, drag nodes to rearrange, scroll to zoom, or click
+              a node to inspect how my research interests link together.
+            </p>
+            <a class="btn btn-primary" id="node-link" href="projects.html">Explore Projects &#8599;</a>
+            <div class="graph-hint">
+              Full digital garden link (Quartz): update <code>QUARTZ_BASE</code> in the script once
+              your Obsidian notes repo is live.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    
     <!-- MY APPROACH -->
     <section class="approach">
       <div class="container">
@@ -122,5 +161,174 @@
     </div>
   </footer>
 
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+    // Khi deploy xong Obsidian Vault bằng Quartz, đổi dòng này thành URL thật:
+    // Ví dụ: const QUARTZ_BASE = "https://mynguyen4595.github.io/notes";
+    const QUARTZ_BASE = "";
+
+    const colors = {
+      core: "#0c2640",
+      completed: "#6d1e3b",
+      future: "#4b6f8f",
+      methods: "#6a8d81"
+    };
+
+    const groupLabels = {
+      core: "Core Field",
+      completed: "Completed / Thesis",
+      future: "Future PhD Direction",
+      methods: "Methods & Validation"
+    };
+
+    const nodes = [
+      { id: "Reproductive Immunology", group: "core", r: 14, desc: "Maternal–fetal immune adaptation and endometrial receptivity in humans.", fallback: "experience.html", slug: "reproductive-immunology" },
+      { id: "Computational Biology", group: "core", r: 14, desc: "Reproducible transcriptomics, modeling, and multi-omics integration.", fallback: "projects.html", slug: "computational-biology" },
+
+      { id: "Endometrial Transcriptome", group: "completed", r: 12, desc: "Master's thesis integrating human microarray and RNA-seq cohorts following in vivo seminal fluid exposure.", fallback: "projects.html", slug: "endometrial-transcriptome" },
+      { id: "Regulatory Networks", group: "completed", r: 10, desc: "TF–miRNA–mRNA and non-coding RNA network topology (e.g., PTGS2, TGFB2/3 hubs).", fallback: "projects.html", slug: "regulatory-networks" },
+      { id: "Implantation Failure", group: "completed", r: 10, desc: "Unexplained failed euploid blastocyst transfers observed across 7+ years of IVF practice.", fallback: "about.html", slug: "implantation-failure" },
+      { id: "ICSI Sperm Selection", group: "completed", r: 9, desc: "Peer-reviewed article (Nov 2026) on manual sperm selection dishes developed during 2023 supply disruptions.", fallback: "projects.html", slug: "icsi-sperm-selection" },
+
+      { id: "Spatial Multi-Omics", group: "future", r: 12, desc: "Mapping cellular neighborhoods and signaling niches directly inside intact reproductive tissues.", fallback: "about.html", slug: "spatial-multi-omics" },
+      { id: "Digital Pathology (H&E)", group: "future", r: 10, desc: "Combining H&E-stained histology slides with machine learning to infer molecular states.", fallback: "about.html", slug: "digital-pathology" },
+      { id: "Human Reproductive Atlas", group: "future", r: 11, desc: "Long-term interest in mapping the uterus, oviduct, and ovary across the menstrual cycle.", fallback: "about.html", slug: "human-reproductive-atlas" },
+      { id: "3D Embryo Imaging", group: "future", r: 9, desc: "Exploring label-free optical tomography, spectroscopy, and microfluidics for embryo assessment.", fallback: "about.html", slug: "label-free-embryo-imaging" },
+
+      { id: "R / Bioconductor", group: "methods", r: 9, desc: "limma, edgeR, oligo, WGCNA, fgsea, clusterProfiler, multiMiR, and ggplot2 vector figures.", fallback: "education.html", slug: "r-bioconductor" },
+      { id: "SLURM & RNA-seq", group: "methods", r: 9, desc: "FastQC, MultiQC, BBDuk, STAR, Bowtie1, SAMtools, featureCounts, and TRUST4 on Linux HPC.", fallback: "projects.html", slug: "slurm-rnaseq" },
+      { id: "Cytoscape & STRING", group: "methods", r: 8, desc: "PPI networks, MCODE clustering, and cytoHubba multi-metric hub gene ranking.", fallback: "projects.html", slug: "cytoscape-string" },
+      { id: "Endometrial Organoids", group: "methods", r: 9, desc: "Follow-up experimental validation concepts including 3D organoid co-cultures and gene knockdown assays.", fallback: "experience.html", slug: "endometrial-organoids" }
+    ];
+
+    const links = [
+      { source: "Reproductive Immunology", target: "Endometrial Transcriptome" },
+      { source: "Reproductive Immunology", target: "Implantation Failure" },
+      { source: "Reproductive Immunology", target: "Human Reproductive Atlas" },
+      { source: "Reproductive Immunology", target: "Endometrial Organoids" },
+      { source: "Computational Biology", target: "Endometrial Transcriptome" },
+      { source: "Computational Biology", target: "Regulatory Networks" },
+      { source: "Computational Biology", target: "Spatial Multi-Omics" },
+      { source: "Computational Biology", target: "Digital Pathology (H&E)" },
+      { source: "Computational Biology", target: "R / Bioconductor" },
+      { source: "Computational Biology", target: "SLURM & RNA-seq" },
+      { source: "Endometrial Transcriptome", target: "Regulatory Networks" },
+      { source: "Endometrial Transcriptome", target: "R / Bioconductor" },
+      { source: "Endometrial Transcriptome", target: "SLURM & RNA-seq" },
+      { source: "Endometrial Transcriptome", target: "Endometrial Organoids" },
+      { source: "Regulatory Networks", target: "Cytoscape & STRING" },
+      { source: "Implantation Failure", target: "ICSI Sperm Selection" },
+      { source: "Implantation Failure", target: "3D Embryo Imaging" },
+      { source: "Spatial Multi-Omics", target: "Digital Pathology (H&E)" },
+      { source: "Spatial Multi-Omics", target: "Human Reproductive Atlas" },
+      { source: "Digital Pathology (H&E)", target: "Human Reproductive Atlas" }
+    ];
+
+    const svg = d3.select("#theme-graph-svg");
+    const width = 680, height = 440;
+    const g = svg.append("g");
+
+    const zoom = d3.zoom().scaleExtent([0.6, 2.5]).on("zoom", (event) => {
+      g.attr("transform", event.transform);
+    });
+    svg.call(zoom);
+
+    const simulation = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id(d => d.id).distance(78))
+      .force("charge", d3.forceManyBody().strength(-270))
+      .force("center", d3.forceCenter(width / 2, height / 2))
+      .force("collision", d3.forceCollide().radius(d => d.r + 16));
+
+    const link = g.append("g")
+      .attr("stroke", "#cbd5e1")
+      .attr("stroke-width", 1.4)
+      .selectAll("line")
+      .data(links)
+      .join("line");
+
+    const node = g.append("g")
+      .selectAll("g")
+      .data(nodes)
+      .join("g")
+      .style("cursor", "pointer")
+      .call(d3.drag()
+        .on("start", (event, d) => {
+          if (!event.active) simulation.alphaTarget(0.3).restart();
+          d.fx = d.x; d.fy = d.y;
+        })
+        .on("drag", (event, d) => {
+          d.fx = event.x; d.fy = event.y;
+        })
+        .on("end", (event, d) => {
+          if (!event.active) simulation.alphaTarget(0);
+          d.fx = null; d.fy = null;
+        })
+      );
+
+    node.append("circle")
+      .attr("r", d => d.r)
+      .attr("fill", d => colors[d.group])
+      .attr("stroke", "#ffffff")
+      .attr("stroke-width", 2);
+
+    node.append("text")
+      .text(d => d.id)
+      .attr("y", d => d.r + 13)
+      .attr("text-anchor", "middle")
+      .attr("font-family", "Plus Jakarta Sans, sans-serif")
+      .attr("font-size", 10.5)
+      .attr("font-weight", 600)
+      .attr("fill", "#1c2c3d");
+
+    const neighbor = (a, b) => a.id === b.id || links.some(l =>
+      (l.source.id === a.id && l.target.id === b.id) ||
+      (l.source.id === b.id && l.target.id === a.id)
+    );
+
+    const badgeEl = document.getElementById("node-group");
+    const titleEl = document.getElementById("node-title");
+    const descEl = document.getElementById("node-desc");
+    const linkEl = document.getElementById("node-link");
+
+    node.on("mouseenter", (event, d) => {
+      node.style("opacity", n => neighbor(d, n) ? 1 : 0.22);
+      link
+        .attr("stroke", l => (l.source.id === d.id || l.target.id === d.id) ? "#6d1e3b" : "#d8dee6")
+        .attr("stroke-width", l => (l.source.id === d.id || l.target.id === d.id) ? 2.2 : 1)
+        .style("opacity", l => (l.source.id === d.id || l.target.id === d.id) ? 1 : 0.2);
+    }).on("mouseleave", () => {
+      node.style("opacity", 1);
+      link.attr("stroke", "#cbd5e1").attr("stroke-width", 1.4).style("opacity", 1);
+    }).on("click", (event, d) => {
+      event.stopPropagation();
+      badgeEl.textContent = groupLabels[d.group];
+      titleEl.textContent = d.id;
+      descEl.textContent = d.desc;
+      if (QUARTZ_BASE) {
+        linkEl.href = `${QUARTZ_BASE}/${d.slug}`;
+        linkEl.innerHTML = "Open Obsidian Note &#8599;";
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener";
+      } else {
+        linkEl.href = d.fallback;
+        linkEl.innerHTML = "Explore Section &#8599;";
+        linkEl.removeAttribute("target");
+      }
+    });
+
+    simulation.on("tick", () => {
+      link
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+      node.attr("transform", d => `translate(${d.x},${d.y})`);
+    });
+
+    document.getElementById("reset-graph").addEventListener("click", () => {
+      svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
+    });
+  </script>
+  
 </body>
 </html>
