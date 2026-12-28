@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Mary Nguyen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="monogram">mn<span class="dot">.</span></span>
+        <span class="brand-name">Mary Nguyen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a class="active" href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="hero-name">Professional Resume<span class="dot">.</span></h1>
+        <p class="lead">Qualifications and academic curriculum vitae.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="panel">
+          <div class="resume-bar">
+            <h2 class="section-title" style="margin:0;">Curriculum Vitae</h2>
+            <div class="btn-row" style="margin:0;">
+              <a class="btn btn-primary" href="cv/Mary_Nguyen_CV.pdf" download>Download PDF &darr;</a>
+              <a class="btn btn-outline" href="cv/Mary_Nguyen_CV.pdf" target="_blank" rel="noopener">Open PDF &#8599;</a>
+            </div>
+          </div>
+          <!-- Upload file PDF thật vào thư mục cv/Mary_Nguyen_CV.pdf -->
+          <iframe class="pdf-viewer" src="cv/Mary_Nguyen_CV.pdf" title="Mary Nguyen CV"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
